@@ -23,7 +23,9 @@ const statusConfig = {
   active: { label: 'Активен', color: 'bg-green-100 text-green-800' },
   inactive: { label: 'Неактивен', color: 'bg-gray-100 text-gray-800' },
   pending: { label: 'Ожидает', color: 'bg-yellow-100 text-yellow-800' },
-  suspended: { label: 'Заблокирован', color: 'bg-red-100 text-red-800' }
+  suspended: { label: 'Заблокирован', color: 'bg-red-100 text-red-800' },
+  banned: { label: 'Забанен', color: 'bg-red-200 text-red-900' },
+  disabled: { label: 'Выключен', color: 'bg-gray-200 text-gray-900' }
 };
 
 export function AccountsTable({ 
@@ -247,11 +249,21 @@ export function AccountsTable({
                 </div>
               </td>
               <td className="py-3 px-4">
-                <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${
-                  statusConfig[account.status].color
-                }`}>
-                  {statusConfig[account.status].label}
-                </span>
+                <div className="relative group">
+                  <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full cursor-help ${
+                    statusConfig[account.status].color
+                  }`}>
+                    {statusConfig[account.status].label}
+                  </span>
+                  {account.statusReason && (
+                    <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-black text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10">
+                      <div className="relative">
+                        {account.statusReason}
+                        <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-black"></div>
+                      </div>
+                    </div>
+                  )}
+                </div>
               </td>
               <td className="py-3 px-4 text-black/70 text-sm">
                 {formatDate(account.createdAt)}

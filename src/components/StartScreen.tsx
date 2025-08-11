@@ -1,5 +1,3 @@
-"use client";
-
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { AuthPage } from "./ui/auth-page";
 import { AppProvider, useAppContext } from "../context/AppContext";
@@ -8,7 +6,9 @@ import { AccountForm } from "./ui/account-form";
 import { AccountsTable } from "./ui/accounts-table";
 import { AccountsFilters } from "./ui/accounts-filters";
 import { YouTubeTab } from "./youtube/YouTubeTab";
-import { SimpleYouTubeTab } from "./youtube/SimpleYouTubeTab";
+import { TikTokTab } from "./tiktok/TikTokTab";
+import { InstagramTab } from "./instagram/InstagramTab";
+import { TwitterTab } from "./twitter/TwitterTab";
 import { SocialAccount } from "../types";
 import { BarChart3, Users, Play } from "lucide-react";
 
@@ -18,7 +18,7 @@ function AdminPanel() {
   const [showAccountForm, setShowAccountForm] = useState(false);
   const [editingAccount, setEditingAccount] = useState<SocialAccount | undefined>(undefined);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [activeTab, setActiveTab] = useState<'accounts' | 'youtube'>('accounts');
+  const [activeTab, setActiveTab] = useState<'accounts' | 'youtube' | 'tiktok' | 'instagram' | 'twitter'>('accounts');
 
   // Мемоизируем filterBy объект чтобы избежать бесконечных ре-рендеров
   const filterBy = useMemo(() => state.accounts.filterBy, [
@@ -207,37 +207,65 @@ function AdminPanel() {
                 Социальные сети
               </div>
               
-              <a href="#" className="flex items-center space-x-3 px-3 py-2 text-black hover:bg-black/5 rounded-lg transition-colors">
+              <button 
+                onClick={() => setActiveTab('youtube')}
+                className={`w-full flex items-center space-x-3 px-3 py-2 text-left rounded-lg transition-colors ${
+                  activeTab === 'youtube' 
+                    ? 'bg-red-100 text-red-700' 
+                    : 'text-black hover:bg-black/5'
+                }`}
+              >
                 <span className="text-red-600">▶️</span>
                 <span>YouTube</span>
                 <span className="ml-auto text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full">
                   {youtubeAccountsCount}
                 </span>
-              </a>
+              </button>
               
-              <a href="#" className="flex items-center space-x-3 px-3 py-2 text-black hover:bg-black/5 rounded-lg transition-colors">
+              <button 
+                onClick={() => setActiveTab('instagram')}
+                className={`w-full flex items-center space-x-3 px-3 py-2 text-left rounded-lg transition-colors ${
+                  activeTab === 'instagram' 
+                    ? 'bg-purple-100 text-purple-700' 
+                    : 'text-black hover:bg-black/5'
+                }`}
+              >
                 <span className="text-purple-600">📷</span>
                 <span>Instagram</span>
                 <span className="ml-auto text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full">
                   {state.accounts.accounts.filter(acc => acc.platform === 'instagram').length}
                 </span>
-              </a>
+              </button>
               
-              <a href="#" className="flex items-center space-x-3 px-3 py-2 text-black hover:bg-black/5 rounded-lg transition-colors">
+              <button 
+                onClick={() => setActiveTab('tiktok')}
+                className={`w-full flex items-center space-x-3 px-3 py-2 text-left rounded-lg transition-colors ${
+                  activeTab === 'tiktok' 
+                    ? 'bg-gray-100 text-gray-700' 
+                    : 'text-black hover:bg-black/5'
+                }`}
+              >
                 <span>🎵</span>
                 <span>TikTok</span>
                 <span className="ml-auto text-xs bg-gray-100 text-gray-800 px-2 py-1 rounded-full">
                   {state.accounts.accounts.filter(acc => acc.platform === 'tiktok').length}
                 </span>
-              </a>
+              </button>
               
-              <a href="#" className="flex items-center space-x-3 px-3 py-2 text-black hover:bg-black/5 rounded-lg transition-colors">
+              <button 
+                onClick={() => setActiveTab('twitter')}
+                className={`w-full flex items-center space-x-3 px-3 py-2 text-left rounded-lg transition-colors ${
+                  activeTab === 'twitter' 
+                    ? 'bg-blue-100 text-blue-700' 
+                    : 'text-black hover:bg-black/5'
+                }`}
+              >
                 <span className="text-blue-600">🐦</span>
                 <span>Twitter / X</span>
                 <span className="ml-auto text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">
                   {state.accounts.accounts.filter(acc => acc.platform === 'twitter').length}
                 </span>
-              </a>
+              </button>
               
               <a href="#" className="flex items-center space-x-3 px-3 py-2 text-black/40 rounded-lg">
                 <span className="text-orange-600">🤖</span>
@@ -265,20 +293,6 @@ function AdminPanel() {
               >
                 <Users size={16} />
                 Аккаунты
-              </button>
-              <button
-                onClick={() => setActiveTab('youtube')}
-                className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-md text-sm font-medium transition-all ${
-                  activeTab === 'youtube'
-                    ? 'bg-red-600 text-white shadow-sm'
-                    : 'text-black/60 hover:text-black hover:bg-black/5'
-                }`}
-              >
-                <Play size={16} />
-                YouTube
-                <span className="ml-1 text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full">
-                  {youtubeAccountsCount}
-                </span>
               </button>
             </div>
           </div>
@@ -358,7 +372,19 @@ function AdminPanel() {
           )}
 
           {activeTab === 'youtube' && (
-            <SimpleYouTubeTab />
+            <YouTubeTab />
+          )}
+          
+          {activeTab === 'tiktok' && (
+            <TikTokTab />
+          )}
+          
+          {activeTab === 'instagram' && (
+            <InstagramTab />
+          )}
+          
+          {activeTab === 'twitter' && (
+            <TwitterTab />
           )}
         </main>
       </div>

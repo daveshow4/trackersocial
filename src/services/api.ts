@@ -282,3 +282,173 @@ export const analyticsAPI = {
     return trends;
   }
 }; 
+
+// Mock Instagram API service
+export const instagramService = {
+  async searchChannels(query: string): Promise<any[]> {
+    // Simulate API delay
+    await new Promise(resolve => setTimeout(resolve, 500));
+    
+    // Mock data for Instagram channels
+    const mockChannels = [
+      {
+        id: { username: 'cristiano' },
+        snippet: {
+          title: 'Cristiano Ronaldo',
+          description: 'Professional footballer and entrepreneur',
+          thumbnails: { default: { url: 'https://via.placeholder.com/88x88/E4405F/FFFFFF?text=CR' } },
+          publishedAt: '2010-01-01T00:00:00Z'
+        },
+        platform: 'instagram'
+      },
+      {
+        id: { username: 'kyliejenner' },
+        snippet: {
+          title: 'Kylie Jenner',
+          description: 'Businesswoman and reality TV star',
+          thumbnails: { default: { url: 'https://via.placeholder.com/88x88/E4405F/FFFFFF?text=KJ' } },
+          publishedAt: '2012-01-01T00:00:00Z'
+        },
+        platform: 'instagram'
+      },
+      {
+        id: { username: 'leomessi' },
+        snippet: {
+          title: 'Leo Messi',
+          description: 'Professional footballer',
+          thumbnails: { default: { url: 'https://via.placeholder.com/88x88/E4405F/FFFFFF?text=LM' } },
+          publishedAt: '2011-01-01T00:00:00Z'
+        },
+        platform: 'instagram'
+      }
+    ];
+    
+    return mockChannels.filter(channel => 
+      channel.snippet.title.toLowerCase().includes(query.toLowerCase()) ||
+      channel.snippet.description.toLowerCase().includes(query.toLowerCase())
+    );
+  },
+
+  async getChannelStats(username: string): Promise<any> {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    
+    return {
+      followerCount: Math.floor(Math.random() * 10000000) + 1000000,
+      postCount: Math.floor(Math.random() * 1000) + 100,
+      engagementRate: Math.random() * 0.1 + 0.02,
+      verified: Math.random() > 0.5
+    };
+  }
+};
+
+// Mock Twitter API service
+export const twitterService = {
+  async searchChannels(query: string): Promise<any[]> {
+    await new Promise(resolve => setTimeout(resolve, 500));
+    
+    const mockChannels = [
+      {
+        id: { username: 'elonmusk' },
+        snippet: {
+          title: 'Elon Musk',
+          description: 'CEO of Tesla and SpaceX',
+          thumbnails: { default: { url: 'https://via.placeholder.com/88x88/1DA1F2/FFFFFF?text=EM' } },
+          publishedAt: '2009-01-01T00:00:00Z'
+        },
+        platform: 'twitter'
+      },
+      {
+        id: { username: 'BarackObama' },
+        snippet: {
+          title: 'Barack Obama',
+          description: '44th President of the United States',
+          thumbnails: { default: { url: 'https://via.placeholder.com/88x88/1DA1F2/FFFFFF?text=BO' } },
+          publishedAt: '2007-01-01T00:00:00Z'
+        },
+        platform: 'twitter'
+      },
+      {
+        id: { username: 'BillGates' },
+        snippet: {
+          title: 'Bill Gates',
+          description: 'Co-founder of Microsoft',
+          thumbnails: { default: { url: 'https://via.placeholder.com/88x88/1DA1F2/FFFFFF?text=BG' } },
+          publishedAt: '2009-01-01T00:00:00Z'
+        },
+        platform: 'twitter'
+      }
+    ];
+    
+    return mockChannels.filter(channel => 
+      channel.snippet.title.toLowerCase().includes(query.toLowerCase()) ||
+      channel.snippet.description.toLowerCase().includes(query.toLowerCase())
+    );
+  },
+
+  async getChannelStats(username: string): Promise<any> {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    
+    return {
+      followerCount: Math.floor(Math.random() * 50000000) + 5000000,
+      tweetCount: Math.floor(Math.random() * 50000) + 5000,
+      verified: Math.random() > 0.3,
+      location: ['New York', 'California', 'Texas', 'Florida'][Math.floor(Math.random() * 4)]
+    };
+  }
+};
+
+// Mock TikTok API service
+export const tiktokService = {
+  async searchChannels(query: string): Promise<any[]> {
+    await new Promise(resolve => setTimeout(resolve, 500));
+    
+    const mockChannels = [
+      {
+        id: { username: 'charlidamelio' },
+        snippet: {
+          title: 'Charli D\'Amelio',
+          description: 'TikTok creator and dancer',
+          thumbnails: { default: { url: 'https://via.placeholder.com/88x88/000000/FFFFFF?text=CD' } },
+          publishedAt: '2019-01-01T00:00:00Z'
+        },
+        platform: 'tiktok'
+      },
+      {
+        id: { username: 'bellapoarch' },
+        snippet: {
+          title: 'Bella Poarch',
+          description: 'TikTok creator and singer',
+          thumbnails: { default: { url: 'https://via.placeholder.com/88x88/000000/FFFFFF?text=BP' } },
+          publishedAt: '2020-01-01T00:00:00Z'
+        },
+        platform: 'tiktok'
+      },
+      {
+        id: { username: 'addisonre' },
+        snippet: {
+          title: 'Addison Rae',
+          description: 'TikTok creator and actress',
+          thumbnails: { default: { url: 'https://via.placeholder.com/88x88/000000/FFFFFF?text=AR' } },
+          publishedAt: '2019-01-01T00:00:00Z'
+        },
+        platform: 'tiktok'
+      }
+    ];
+    
+    return mockChannels.filter(channel => 
+      channel.snippet.title.toLowerCase().includes(query.toLowerCase()) ||
+      channel.snippet.description.toLowerCase().includes(query.toLowerCase())
+    );
+  },
+
+  async getChannelStats(username: string): Promise<any> {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    
+    return {
+      followerCount: Math.floor(Math.random() * 50000000) + 1000000,
+      videoCount: Math.floor(Math.random() * 1000) + 100,
+      likeCount: Math.floor(Math.random() * 10000000) + 1000000,
+      verified: Math.random() > 0.4
+    };
+  }
+}; 

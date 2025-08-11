@@ -1,11 +1,48 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
-import { AuthState, AccountsState, YouTubeChannel, SocialAccount, User } from '../types';
+import { AuthState, AccountsState, SocialChannel, SocialAccount, User, PlatformConfig } from '../types';
+
+// Platform configurations
+export const PLATFORMS: PlatformConfig[] = [
+  {
+    id: 'youtube',
+    name: 'YouTube',
+    color: '#FF0000',
+    icon: '🎥',
+    searchEnabled: true,
+    analyticsEnabled: true
+  },
+  {
+    id: 'instagram',
+    name: 'Instagram',
+    color: '#E4405F',
+    icon: '📷',
+    searchEnabled: true,
+    analyticsEnabled: true
+  },
+  {
+    id: 'twitter',
+    name: 'Twitter',
+    color: '#1DA1F2',
+    icon: '🐦',
+    searchEnabled: true,
+    analyticsEnabled: true
+  },
+  {
+    id: 'tiktok',
+    name: 'TikTok',
+    color: '#000000',
+    icon: '🎵',
+    searchEnabled: true,
+    analyticsEnabled: true
+  }
+];
 
 // Определяем AppState
 interface AppState {
   auth: AuthState;
   accounts: AccountsState;
-  youtubeChannels: YouTubeChannel[];
+  socialChannels: SocialChannel[];
+  selectedPlatform: 'youtube' | 'instagram' | 'twitter' | 'tiktok';
 }
 
 // Начальное состояние
@@ -30,7 +67,8 @@ const initialState: AppState = {
     isLoading: false,
     error: null,
   },
-  youtubeChannels: []
+  socialChannels: [],
+  selectedPlatform: 'youtube'
 };
 
 // Типы действий
@@ -53,15 +91,18 @@ type AccountsAction =
   | { type: 'ACCOUNTS_SET_FILTER'; payload: { platform?: string[]; status?: string[]; tags?: string[] } }
   | { type: 'ACCOUNTS_TOGGLE_SELECTION'; payload: string }
   | { type: 'ACCOUNTS_CLEAR_SELECTION' }
-  | { type: 'ACCOUNTS_APPLY_FILTERS' };
+  | { type: 'ACCOUNTS_APPLY_FILTERS' }
+  | { type: 'ACCOUNTS_IMPORT_CHANNEL'; payload: { channel: SocialChannel; account: SocialAccount } };
 
-type YouTubeAction =
-  | { type: 'ADD_YOUTUBE_CHANNEL'; payload: YouTubeChannel }
-  | { type: 'UPDATE_YOUTUBE_CHANNEL'; payload: { id: string; updates: Partial<YouTubeChannel> } }
-  | { type: 'REMOVE_YOUTUBE_CHANNEL'; payload: string }
-  | { type: 'SET_YOUTUBE_CHANNELS'; payload: YouTubeChannel[] };
+type SocialMediaAction =
+  | { type: 'ADD_SOCIAL_CHANNEL'; payload: SocialChannel }
+  | { type: 'UPDATE_SOCIAL_CHANNEL'; payload: { id: string; updates: Partial<SocialChannel> } }
+  | { type: 'REMOVE_SOCIAL_CHANNEL'; payload: string }
+  | { type: 'SET_SOCIAL_CHANNELS'; payload: SocialChannel[] }
+  | { type: 'SET_SELECTED_PLATFORM'; payload: 'youtube' | 'instagram' | 'twitter' | 'tiktok' }
+  | { type: 'IMPORT_CHANNEL_TO_ACCOUNTS'; payload: { channel: SocialChannel; account: SocialAccount } };
 
-type AppAction = AuthAction | AccountsAction | YouTubeAction;
+type AppAction = AuthAction | AccountsAction | SocialMediaAction;
 
 // Редьюсер
 function appReducer(state: AppState, action: AppAction): AppState {
@@ -124,7 +165,7 @@ function appReducer(state: AppState, action: AppAction): AppState {
         accounts: {
           ...state.accounts,
           accounts: action.payload,
-          filteredAccounts: action.payload, // Инициализируем как все аккаунты
+          filteredAccounts: action.payload,
           isLoading: false,
           error: null
         }
@@ -155,10 +196,10 @@ function appReducer(state: AppState, action: AppAction): AppState {
         ...state,
         accounts: {
           ...state.accounts,
-          accounts: state.accounts.accounts.map((acc: SocialAccount) => 
+          accounts: state.accounts.accounts.map((acc: SocialAccount) =>
             acc.id === action.payload.id ? action.payload : acc
           ),
-          filteredAccounts: state.accounts.filteredAccounts.map((acc: SocialAccount) => 
+          filteredAccounts: state.accounts.filteredAccounts.map((acc: SocialAccount) =>
             acc.id === action.payload.id ? action.payload : acc
           )
         }
@@ -170,8 +211,7 @@ function appReducer(state: AppState, action: AppAction): AppState {
         accounts: {
           ...state.accounts,
           accounts: state.accounts.accounts.filter((acc: SocialAccount) => acc.id !== action.payload),
-          filteredAccounts: state.accounts.filteredAccounts.filter((acc: SocialAccount) => acc.id !== action.payload),
-          selectedAccounts: state.accounts.selectedAccounts.filter(id => id !== action.payload)
+          filteredAccounts: state.accounts.filteredAccounts.filter((acc: SocialAccount) => acc.id !== action.payload)
         }
       };
     
@@ -214,112 +254,95 @@ function appReducer(state: AppState, action: AppAction): AppState {
       };
     
     case 'ACCOUNTS_APPLY_FILTERS':
-      let filtered = [...state.accounts.accounts];
-      
-      console.log('Applying filters:', {
-        totalAccounts: state.accounts.accounts.length,
-        searchQuery: state.accounts.searchQuery,
-        filterBy: state.accounts.filterBy,
-        sortBy: state.accounts.sortBy
-      });
-      
-      // Поиск
-      if (state.accounts.searchQuery) {
-        const query = state.accounts.searchQuery.toLowerCase();
-        filtered = filtered.filter((acc: SocialAccount) => 
-          acc.username.toLowerCase().includes(query) ||
-          acc.creator.toLowerCase().includes(query) ||
-          acc.tags.some(tag => tag.toLowerCase().includes(query))
-        );
-        console.log('After search filter:', filtered.length);
-      }
-      
-      // Фильтры по платформе
-      if (state.accounts.filterBy.platform.length > 0) {
-        filtered = filtered.filter((acc: SocialAccount) => 
-          state.accounts.filterBy.platform.includes(acc.platform)
-        );
-        console.log('After platform filter:', filtered.length);
-      }
-      
-      // Фильтры по статусу
-      if (state.accounts.filterBy.status.length > 0) {
-        filtered = filtered.filter((acc: SocialAccount) => 
-          state.accounts.filterBy.status.includes(acc.status)
-        );
-        console.log('After status filter:', filtered.length);
-      }
-      
-      // Фильтры по тегам
-      if (state.accounts.filterBy.tags.length > 0) {
-        filtered = filtered.filter((acc: SocialAccount) => 
-          state.accounts.filterBy.tags.some(tag => acc.tags.includes(tag))
-        );
-        console.log('After tags filter:', filtered.length);
-      }
-      
-      // Сортировка
-      switch (state.accounts.sortBy) {
-        case 'newest':
-          filtered.sort((a: SocialAccount, b: SocialAccount) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-          break;
-        case 'oldest':
-          filtered.sort((a: SocialAccount, b: SocialAccount) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
-          break;
-        case 'username':
-          filtered.sort((a: SocialAccount, b: SocialAccount) => a.username.localeCompare(b.username));
-          break;
-        case 'followers':
-          filtered.sort((a: SocialAccount, b: SocialAccount) => b.followers - a.followers);
-          break;
-      }
-      
-      console.log('Final filtered count:', filtered.length);
-      
       return {
         ...state,
-        accounts: { ...state.accounts, filteredAccounts: filtered }
+        accounts: {
+          ...state.accounts,
+          filteredAccounts: state.accounts.accounts.filter((acc: SocialAccount) => {
+            const platformMatch = state.accounts.filterBy.platform.length === 0 || 
+              state.accounts.filterBy.platform.includes(acc.platform);
+            const statusMatch = state.accounts.filterBy.status.length === 0 || 
+              state.accounts.filterBy.status.includes(acc.status);
+            const tagsMatch = state.accounts.filterBy.tags.length === 0 || 
+              state.accounts.filterBy.tags.some(tag => acc.tags.includes(tag));
+            
+            return platformMatch && statusMatch && tagsMatch;
+          })
+        }
       };
 
-    // YouTube каналы
-    case 'ADD_YOUTUBE_CHANNEL':
-      return { 
-        ...state, 
-        youtubeChannels: [...state.youtubeChannels, action.payload] 
-      };
-    case 'UPDATE_YOUTUBE_CHANNEL':
+    case 'ACCOUNTS_IMPORT_CHANNEL':
       return {
         ...state,
-        youtubeChannels: state.youtubeChannels.map(channel =>
+        accounts: {
+          ...state.accounts,
+          accounts: [...state.accounts.accounts, action.payload.account],
+          filteredAccounts: [...state.accounts.filteredAccounts, action.payload.account]
+        }
+      };
+
+    // Социальные медиа каналы
+    case 'ADD_SOCIAL_CHANNEL':
+      return {
+        ...state,
+        socialChannels: [...state.socialChannels, action.payload]
+      };
+    
+    case 'UPDATE_SOCIAL_CHANNEL':
+      return {
+        ...state,
+        socialChannels: state.socialChannels.map(channel =>
           channel.id === action.payload.id
             ? { ...channel, ...action.payload.updates }
             : channel
         )
       };
-    case 'REMOVE_YOUTUBE_CHANNEL':
+    
+    case 'REMOVE_SOCIAL_CHANNEL':
       return {
         ...state,
-        youtubeChannels: state.youtubeChannels.filter(
+        socialChannels: state.socialChannels.filter(
           channel => channel.id !== action.payload
         )
       };
-    case 'SET_YOUTUBE_CHANNELS':
-      return { ...state, youtubeChannels: action.payload };
     
+    case 'SET_SOCIAL_CHANNELS':
+      return { ...state, socialChannels: action.payload };
+    
+    case 'SET_SELECTED_PLATFORM':
+      return { ...state, selectedPlatform: action.payload };
+
+    case 'IMPORT_CHANNEL_TO_ACCOUNTS':
+      console.log('Reducer: Processing IMPORT_CHANNEL_TO_ACCOUNTS');
+      console.log('Current state:', state);
+      console.log('Payload:', action.payload);
+      const newState = {
+        ...state,
+        socialChannels: [...state.socialChannels, action.payload.channel],
+        accounts: {
+          ...state.accounts,
+          accounts: [...state.accounts.accounts, action.payload.account],
+          filteredAccounts: [...state.accounts.filteredAccounts, action.payload.account]
+        }
+      };
+      console.log('New state:', newState);
+      return newState;
+
     default:
       return state;
   }
 }
 
-// Контекст
+// Создаем контекст
+const AppContext = createContext<AppContextType | undefined>(undefined);
+
+// Тип контекста
 interface AppContextType {
   state: AppState;
   dispatch: React.Dispatch<AppAction>;
 }
 
-const AppContext = createContext<AppContextType | undefined>(undefined);
-
-// Провайдер
+// Провайдер контекста
 export function AppProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(appReducer, initialState);
 

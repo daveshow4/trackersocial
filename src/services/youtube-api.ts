@@ -377,6 +377,95 @@ class YouTubeAPIService {
   }
 
   /**
+   * Check channel status and get detailed information
+   */
+  async checkChannelStatus(channelId: string): Promise<{
+    status: 'active' | 'inactive' | 'suspended' | 'banned' | 'disabled';
+    statusReason?: string;
+    isAvailable: boolean;
+    error?: string;
+  }> {
+    if (!this.isInitialized) {
+      throw new Error('YouTube API not initialized');
+    }
+
+    try {
+      const response = await this.youtube.channels.list({
+        part: 'snippet,statistics,status',
+        id: channelId
+      });
+
+      if (response.data.items && response.data.items.length > 0) {
+        const channel = response.data.items[0];
+        const status = channel.status;
+        
+        // Check if channel is available
+        if (status.privacyStatus === 'private') {
+          return {
+            status: 'inactive',
+            statusReason: 'Канал является приватным',
+            isAvailable: false
+          };
+        }
+        
+        if (status.madeForKids === true) {
+          return {
+            status: 'active',
+            statusReason: 'Канал для детей',
+            isAvailable: true
+          };
+        }
+
+        // Check if channel has any restrictions
+        if (status.uploadStatus === 'rejected') {
+          return {
+            status: 'suspended',
+            statusReason: 'Загрузка контента отклонена',
+            isAvailable: false
+          };
+        }
+
+        return {
+          status: 'active',
+          isAvailable: true
+        };
+      } else {
+        return {
+          status: 'banned',
+          statusReason: 'Канал не найден или заблокирован',
+          isAvailable: false
+        };
+      }
+    } catch (error: any) {
+      // Check specific error codes
+      if (error.code === 403) {
+        return {
+          status: 'suspended',
+          statusReason: 'Доступ к каналу ограничен',
+          isAvailable: false,
+          error: error.message
+        };
+      }
+      
+      if (error.code === 404) {
+        return {
+          status: 'banned',
+          statusReason: 'Канал удален или заблокирован',
+          isAvailable: false,
+          error: error.message
+        };
+      }
+
+      return {
+        status: 'disabled',
+        statusReason: 'Ошибка при проверке статуса',
+        isAvailable: false,
+        error: error.message
+      };
+    }
+  }
+
+  /**
    * Get API quota information (if available)
    */
   async getQuotaInfo(): Promise<{ used: number; limit: number } | null> {
