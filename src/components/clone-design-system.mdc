@@ -1,0 +1,767 @@
+Проанализируй прикрепленные изображения и создай полную дизайн-систему в формате JSON. Твоя задача - максимально детально описать все визуальные элементы, чтобы другая нейросеть могла точно воспроизвести UI.
+
+Структура:
+{
+  "designSystem": {    
+    "colorPalette": {
+      "primary": {
+        "50": "#hex",
+        "100": "#hex",
+        "500": "#hex",
+        "900": "#hex"
+      },
+      "secondary": { "аналогично" },
+      "neutral": { "аналогично" },
+      "semantic": {
+        "success": "#hex",
+        "warning": "#hex",
+        "error": "#hex",
+        "info": "#hex"
+      },
+      "background": {
+        "primary": "#hex",
+        "secondary": "#hex",
+        "surface": "#hex"
+      }
+    },
+
+    "typography": {
+      "fontFamilies": {
+        "primary": "Название шрифта",
+        "secondary": "Дополнительный шрифт",
+        "monospace": "Моноширинный шрифт"
+      },
+      "fontSizes": {
+        "xs": "12px",
+        "sm": "14px",
+        "base": "16px",
+        "lg": "18px",
+        "xl": "20px",
+        "2xl": "24px",
+        "3xl": "30px",
+        "4xl": "36px"
+      },
+      "lineHeights": {
+        "tight": "1.25",
+        "normal": "1.5",
+        "relaxed": "1.75"
+      },
+      "fontWeights": {
+        "light": "300",
+        "normal": "400",
+        "medium": "500",
+        "semibold": "600",
+        "bold": "700"
+      },
+      "textStyles": {
+        "h1": {
+          "fontSize": "размер",
+          "fontWeight": "вес",
+          "lineHeight": "высота",
+          "letterSpacing": "трекинг",
+          "color": "#hex"
+        }
+      }
+    },
+
+    "spacing": {
+      "scale": "linear/exponential",
+      "baseUnit": "4px/8px",
+      "values": {
+        "0": "0px",
+        "1": "4px",
+        "2": "8px",
+        "4": "16px",
+        "8": "32px"
+      }
+    },
+
+    "borderRadius": {
+      "none": "0px",
+      "sm": "2px",
+      "md": "6px",
+      "lg": "8px",
+      "xl": "12px",
+      "full": "9999px"
+    },
+
+    "shadows": {
+      "sm": "box-shadow значение",
+      "md": "box-shadow значение",
+      "lg": "box-shadow значение",
+      "xl": "box-shadow значение"
+    },
+
+    "components": {
+      "button": {
+        "variants": {
+          "primary": {
+            "backgroundColor": "#hex",
+            "color": "#hex",
+            "border": "описание",
+            "borderRadius": "значение",
+            "padding": "значение",
+            "fontSize": "значение",
+            "fontWeight": "значение",
+            "minHeight": "значение",
+            "states": {
+              "hover": { "изменения при ховере" },
+              "active": { "изменения при нажатии" },
+              "disabled": { "изменения для disabled" },
+              "focus": { "изменения при фокусе" }
+            }
+          },
+          "secondary": { "аналогично" },
+          "outline": { "аналогично" }
+        },
+        "sizes": {
+          "sm": { "размеры и отступы" },
+          "md": { "размеры и отступы" },
+          "lg": { "размеры и отступы" }
+        }
+      },
+
+      "input": {
+        "base": {
+          "backgroundColor": "#hex",
+          "border": "описание",
+          "borderRadius": "значение",
+          "padding": "значение",
+          "fontSize": "значение",
+          "color": "#hex",
+          "placeholder": {
+            "color": "#hex",
+            "opacity": "значение"
+          },
+          "states": {
+            "focus": { "изменения при фокусе" },
+            "error": { "стили для ошибки" },
+            "disabled": { "стили для disabled" }
+          }
+        }
+      },
+
+      "card": {
+        "base": {
+          "backgroundColor": "#hex",
+          "border": "описание",
+          "borderRadius": "значение",
+          "padding": "значение",
+          "boxShadow": "значение"
+        }
+      },
+
+      "navbar": {
+        "описание всех стилей навбара"
+      },
+
+      "sidebar": {
+        "описание всех стилей сайдбара"
+      },
+
+      "bgPattern": {
+        "base": {
+          "position": "absolute",
+          "inset": "0",
+          "zIndex": "-10",
+          "size": "100%"
+        },
+        "variants": {
+          "dots": {
+            "backgroundImage": "radial-gradient(var(--fill) 1px, transparent 1px)",
+            "backgroundSize": "var(--size)px var(--size)px"
+          },
+          "grid": {
+            "backgroundImage": "linear-gradient(to right, var(--fill) 1px, transparent 1px), linear-gradient(to bottom, var(--fill) 1px, transparent 1px)",
+            "backgroundSize": "var(--size)px var(--size)px"
+          },
+          "diagonal-stripes": {
+            "backgroundImage": "repeating-linear-gradient(45deg, var(--fill), var(--fill) 1px, transparent 1px, transparent var(--size)px)",
+            "backgroundSize": "var(--size)px var(--size)px"
+          },
+          "horizontal-lines": {
+            "backgroundImage": "linear-gradient(to bottom, var(--fill) 1px, transparent 1px)",
+            "backgroundSize": "var(--size)px var(--size)px"
+          },
+          "vertical-lines": {
+            "backgroundImage": "linear-gradient(to right, var(--fill) 1px, transparent 1px)",
+            "backgroundSize": "var(--size)px var(--size)px"
+          },
+          "checkerboard": {
+            "backgroundImage": "linear-gradient(45deg, var(--fill) 25%, transparent 25%), linear-gradient(-45deg, var(--fill) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--fill) 75%), linear-gradient(-45deg, transparent 75%, var(--fill) 75%)",
+            "backgroundSize": "var(--size)px var(--size)px"
+          }
+        },
+        "masks": {
+          "fade-edges": "mask-image: radial-gradient(ellipse at center, var(--background), transparent)",
+          "fade-center": "mask-image: radial-gradient(ellipse at center, transparent, var(--background))",
+          "fade-top": "mask-image: linear-gradient(to bottom, transparent, var(--background))",
+          "fade-bottom": "mask-image: linear-gradient(to bottom, var(--background), transparent)",
+          "fade-left": "mask-image: linear-gradient(to right, transparent, var(--background))",
+          "fade-right": "mask-image: linear-gradient(to right, var(--background), transparent)",
+          "fade-x": "mask-image: linear-gradient(to right, transparent, var(--background), transparent)",
+          "fade-y": "mask-image: linear-gradient(to bottom, transparent, var(--background), transparent)",
+          "none": ""
+        },
+        "sizes": {
+          "sm": "16px",
+          "md": "24px",
+          "lg": "32px",
+          "xl": "48px"
+        },
+        "defaultFill": "#252525"
+      }
+    },
+
+    "layout": {
+      "grid": {
+        "columns": "количество",
+        "gap": "значение",
+        "maxWidth": "значение"
+      },
+      "containers": {
+        "sm": "640px",
+        "md": "768px",
+        "lg": "1024px",
+        "xl": "1280px"
+      }
+    },
+
+    "animations": {
+      "transitions": {
+        "fast": "150ms ease",
+        "normal": "300ms ease",
+        "slow": "500ms ease"
+      },
+      "commonEffects": [
+        "описание анимационных эффектов"
+      ]
+    },
+
+    "iconography": {
+      "style": "outline/filled/duotone",
+      "strokeWidth": "значение",
+      "defaultSize": "24px",
+      "colors": {
+        "primary": "#hex",
+        "secondary": "#hex"
+      }
+    },
+
+    "specificElements": {
+      "описание уникальных элементов интерфейса"
+    }
+  }
+}
+
+Инструкции для анализа:
+1. Внимательно изучи каждое изображение - обрати внимание на все детали;
+2. Определи цветовую схему - выдели основные, дополнительные и акцентные цвета;
+3. Проанализируй типографику - размеры, веса, межстрочные интервалы;
+4. Изучи компоненты - кнопки, поля ввода, карточки, навигацию;
+5. Обрати внимание на отступы и сетку - системность в размерах;
+6. Зафиксируй тени и эффекты - глубина, размытие;
+7. Опиши все состояния - hover, active, disabled, focus;
+8. Проанализируй адаптивность - если видны разные размеры экранов;
+
+Особое внимание:
+- Pixel-perfect, точность в размерах и отступах;
+- Все возможные состояния интерактивных элементов;
+- Иерархия и визуальный вес элементов;
+- Консистентность паттернов во всех компонентах;
+- Специфические детали - радиусы скругления, толщины линий;
+- Анимации и переходы - если они заметны;
+
+Результат должен быть настолько детальным, чтобы фронтенд-разработчик или другая нейросеть могли воссоздать интерфейс с максимальной точностью без дополнительных вопросов.
+
+## Пример готовой дизайн-системы
+
+Вот пример полной дизайн-системы для современного веб-приложения:
+
+```json
+{
+  "designSystem": {
+    "colorPalette": {
+      "primary": {
+        "50": "#eff6ff",
+        "100": "#dbeafe",
+        "200": "#bfdbfe",
+        "300": "#93c5fd",
+        "400": "#60a5fa",
+        "500": "#3b82f6",
+        "600": "#2563eb",
+        "700": "#1d4ed8",
+        "800": "#1e40af",
+        "900": "#1e3a8a"
+      },
+      "secondary": {
+        "50": "#f8fafc",
+        "100": "#f1f5f9",
+        "200": "#e2e8f0",
+        "300": "#cbd5e1",
+        "400": "#94a3b8",
+        "500": "#64748b",
+        "600": "#475569",
+        "700": "#334155",
+        "800": "#1e293b",
+        "900": "#0f172a"
+      },
+      "neutral": {
+        "50": "#fafafa",
+        "100": "#f5f5f5",
+        "200": "#e5e5e5",
+        "300": "#d4d4d4",
+        "400": "#a3a3a3",
+        "500": "#737373",
+        "600": "#525252",
+        "700": "#404040",
+        "800": "#262626",
+        "900": "#171717"
+      },
+      "semantic": {
+        "success": "#10b981",
+        "warning": "#f59e0b",
+        "error": "#ef4444",
+        "info": "#3b82f6"
+      },
+      "background": {
+        "primary": "#ffffff",
+        "secondary": "#f8fafc",
+        "surface": "#ffffff",
+        "overlay": "rgba(0, 0, 0, 0.5)"
+      }
+    },
+
+    "typography": {
+      "fontFamilies": {
+        "primary": "Inter, system-ui, -apple-system, sans-serif",
+        "secondary": "Inter, system-ui, -apple-system, sans-serif",
+        "monospace": "JetBrains Mono, Consolas, monospace"
+      },
+      "fontSizes": {
+        "xs": "12px",
+        "sm": "14px",
+        "base": "16px",
+        "lg": "18px",
+        "xl": "20px",
+        "2xl": "24px",
+        "3xl": "30px",
+        "4xl": "36px",
+        "5xl": "48px",
+        "6xl": "60px"
+      },
+      "lineHeights": {
+        "tight": "1.25",
+        "normal": "1.5",
+        "relaxed": "1.75"
+      },
+      "fontWeights": {
+        "light": "300",
+        "normal": "400",
+        "medium": "500",
+        "semibold": "600",
+        "bold": "700",
+        "extrabold": "800"
+      },
+      "textStyles": {
+        "h1": {
+          "fontSize": "48px",
+          "fontWeight": "700",
+          "lineHeight": "1.2",
+          "letterSpacing": "-0.025em",
+          "color": "#0f172a"
+        },
+        "h2": {
+          "fontSize": "36px",
+          "fontWeight": "600",
+          "lineHeight": "1.3",
+          "letterSpacing": "-0.025em",
+          "color": "#0f172a"
+        },
+        "h3": {
+          "fontSize": "30px",
+          "fontWeight": "600",
+          "lineHeight": "1.4",
+          "letterSpacing": "-0.025em",
+          "color": "#1e293b"
+        },
+        "body": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "1.6",
+          "letterSpacing": "0em",
+          "color": "#334155"
+        },
+        "caption": {
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "1.5",
+          "letterSpacing": "0em",
+          "color": "#64748b"
+        }
+      }
+    },
+
+    "spacing": {
+      "scale": "linear",
+      "baseUnit": "4px",
+      "values": {
+        "0": "0px",
+        "1": "4px",
+        "2": "8px",
+        "3": "12px",
+        "4": "16px",
+        "5": "20px",
+        "6": "24px",
+        "8": "32px",
+        "10": "40px",
+        "12": "48px",
+        "16": "64px",
+        "20": "80px",
+        "24": "96px",
+        "32": "128px"
+      }
+    },
+
+    "borderRadius": {
+      "none": "0px",
+      "sm": "2px",
+      "md": "6px",
+      "lg": "8px",
+      "xl": "12px",
+      "2xl": "16px",
+      "full": "9999px"
+    },
+
+    "shadows": {
+      "sm": "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+      "md": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
+      "lg": "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
+      "xl": "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
+      "2xl": "0 25px 50px -12px rgba(0, 0, 0, 0.25)"
+    },
+
+    "components": {
+      "button": {
+        "variants": {
+          "primary": {
+            "backgroundColor": "#3b82f6",
+            "color": "#ffffff",
+            "border": "1px solid #3b82f6",
+            "borderRadius": "8px",
+            "padding": "12px 24px",
+            "fontSize": "16px",
+            "fontWeight": "500",
+            "minHeight": "44px",
+            "boxShadow": "0 1px 3px 0 rgba(0, 0, 0, 0.1)",
+            "states": {
+              "hover": {
+                "backgroundColor": "#2563eb",
+                "borderColor": "#2563eb",
+                "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.1)"
+              },
+              "active": {
+                "backgroundColor": "#1d4ed8",
+                "borderColor": "#1d4ed8",
+                "transform": "translateY(1px)"
+              },
+              "disabled": {
+                "backgroundColor": "#94a3b8",
+                "borderColor": "#94a3b8",
+                "color": "#cbd5e1",
+                "cursor": "not-allowed"
+              },
+              "focus": {
+                "outline": "2px solid #3b82f6",
+                "outlineOffset": "2px"
+              }
+            }
+          },
+          "secondary": {
+            "backgroundColor": "#f8fafc",
+            "color": "#334155",
+            "border": "1px solid #e2e8f0",
+            "borderRadius": "8px",
+            "padding": "12px 24px",
+            "fontSize": "16px",
+            "fontWeight": "500",
+            "minHeight": "44px",
+            "states": {
+              "hover": {
+                "backgroundColor": "#f1f5f9",
+                "borderColor": "#cbd5e1"
+              },
+              "active": {
+                "backgroundColor": "#e2e8f0",
+                "transform": "translateY(1px)"
+              },
+              "disabled": {
+                "backgroundColor": "#f1f5f9",
+                "color": "#94a3b8",
+                "cursor": "not-allowed"
+              },
+              "focus": {
+                "outline": "2px solid #3b82f6",
+                "outlineOffset": "2px"
+              }
+            }
+          },
+          "outline": {
+            "backgroundColor": "transparent",
+            "color": "#3b82f6",
+            "border": "1px solid #3b82f6",
+            "borderRadius": "8px",
+            "padding": "12px 24px",
+            "fontSize": "16px",
+            "fontWeight": "500",
+            "minHeight": "44px",
+            "states": {
+              "hover": {
+                "backgroundColor": "#3b82f6",
+                "color": "#ffffff"
+              },
+              "active": {
+                "backgroundColor": "#2563eb",
+                "borderColor": "#2563eb",
+                "transform": "translateY(1px)"
+              },
+              "disabled": {
+                "color": "#94a3b8",
+                "borderColor": "#cbd5e1",
+                "cursor": "not-allowed"
+              },
+              "focus": {
+                "outline": "2px solid #3b82f6",
+                "outlineOffset": "2px"
+              }
+            }
+          }
+        },
+        "sizes": {
+          "sm": {
+            "padding": "8px 16px",
+            "fontSize": "14px",
+            "minHeight": "36px"
+          },
+          "md": {
+            "padding": "12px 24px",
+            "fontSize": "16px",
+            "minHeight": "44px"
+          },
+          "lg": {
+            "padding": "16px 32px",
+            "fontSize": "18px",
+            "minHeight": "52px"
+          }
+        }
+      },
+
+      "input": {
+        "base": {
+          "backgroundColor": "#ffffff",
+          "border": "1px solid #d1d5db",
+          "borderRadius": "8px",
+          "padding": "12px 16px",
+          "fontSize": "16px",
+          "color": "#111827",
+          "minHeight": "44px",
+          "boxShadow": "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+          "placeholder": {
+            "color": "#9ca3af",
+            "opacity": "1"
+          },
+          "states": {
+            "focus": {
+              "borderColor": "#3b82f6",
+              "boxShadow": "0 0 0 3px rgba(59, 130, 246, 0.1)",
+              "outline": "none"
+            },
+            "error": {
+              "borderColor": "#ef4444",
+              "boxShadow": "0 0 0 3px rgba(239, 68, 68, 0.1)"
+            },
+            "disabled": {
+              "backgroundColor": "#f9fafb",
+              "color": "#9ca3af",
+              "cursor": "not-allowed"
+            }
+          }
+        }
+      },
+
+      "card": {
+        "base": {
+          "backgroundColor": "#ffffff",
+          "border": "1px solid #e5e7eb",
+          "borderRadius": "12px",
+          "padding": "24px",
+          "boxShadow": "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)"
+        },
+        "elevated": {
+          "backgroundColor": "#ffffff",
+          "border": "none",
+          "borderRadius": "12px",
+          "padding": "24px",
+          "boxShadow": "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)"
+        }
+      },
+
+      "navbar": {
+        "backgroundColor": "#ffffff",
+        "borderBottom": "1px solid #e5e7eb",
+        "padding": "16px 24px",
+        "height": "64px",
+        "boxShadow": "0 1px 3px 0 rgba(0, 0, 0, 0.1)"
+      },
+
+      "sidebar": {
+        "backgroundColor": "#f8fafc",
+        "borderRight": "1px solid #e2e8f0",
+        "width": "280px",
+        "padding": "24px 0",
+        "boxShadow": "2px 0 4px -2px rgba(0, 0, 0, 0.1)"
+      },
+
+      "bgPattern": {
+        "base": {
+          "position": "absolute",
+          "inset": "0",
+          "zIndex": "-10",
+          "size": "100%"
+        },
+        "variants": {
+          "dots": {
+            "backgroundImage": "radial-gradient(var(--fill) 1px, transparent 1px)",
+            "backgroundSize": "var(--size)px var(--size)px"
+          },
+          "grid": {
+            "backgroundImage": "linear-gradient(to right, var(--fill) 1px, transparent 1px), linear-gradient(to bottom, var(--fill) 1px, transparent 1px)",
+            "backgroundSize": "var(--size)px var(--size)px"
+          },
+          "diagonal-stripes": {
+            "backgroundImage": "repeating-linear-gradient(45deg, var(--fill), var(--fill) 1px, transparent 1px, transparent var(--size)px)",
+            "backgroundSize": "var(--size)px var(--size)px"
+          },
+          "horizontal-lines": {
+            "backgroundImage": "linear-gradient(to bottom, var(--fill) 1px, transparent 1px)",
+            "backgroundSize": "var(--size)px var(--size)px"
+          },
+          "vertical-lines": {
+            "backgroundImage": "linear-gradient(to right, var(--fill) 1px, transparent 1px)",
+            "backgroundSize": "var(--size)px var(--size)px"
+          },
+          "checkerboard": {
+            "backgroundImage": "linear-gradient(45deg, var(--fill) 25%, transparent 25%), linear-gradient(-45deg, var(--fill) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--fill) 75%), linear-gradient(-45deg, transparent 75%, var(--fill) 75%)",
+            "backgroundSize": "var(--size)px var(--size)px"
+          }
+        },
+        "masks": {
+          "fade-edges": "mask-image: radial-gradient(ellipse at center, var(--background), transparent)",
+          "fade-center": "mask-image: radial-gradient(ellipse at center, transparent, var(--background))",
+          "fade-top": "mask-image: linear-gradient(to bottom, transparent, var(--background))",
+          "fade-bottom": "mask-image: linear-gradient(to bottom, var(--background), transparent)",
+          "fade-left": "mask-image: linear-gradient(to right, transparent, var(--background))",
+          "fade-right": "mask-image: linear-gradient(to right, var(--background), transparent)",
+          "fade-x": "mask-image: linear-gradient(to right, transparent, var(--background), transparent)",
+          "fade-y": "mask-image: linear-gradient(to bottom, transparent, var(--background), transparent)",
+          "none": ""
+        },
+        "sizes": {
+          "sm": "16px",
+          "md": "24px",
+          "lg": "32px",
+          "xl": "48px"
+        },
+        "defaultFill": "#252525"
+      }
+    },
+
+    "layout": {
+      "grid": {
+        "columns": "12",
+        "gap": "24px",
+        "maxWidth": "1280px"
+      },
+      "containers": {
+        "sm": "640px",
+        "md": "768px",
+        "lg": "1024px",
+        "xl": "1280px",
+        "2xl": "1536px"
+      },
+      "breakpoints": {
+        "sm": "640px",
+        "md": "768px",
+        "lg": "1024px",
+        "xl": "1280px",
+        "2xl": "1536px"
+      }
+    },
+
+    "animations": {
+      "transitions": {
+        "fast": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "normal": "300ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "slow": "500ms cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      "commonEffects": [
+        "fadeIn: opacity 0.3s ease-in-out",
+        "slideUp: transform 0.3s ease-out",
+        "scaleIn: transform 0.2s ease-out",
+        "bounce: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)"
+      ]
+    },
+
+    "iconography": {
+      "style": "outline",
+      "strokeWidth": "2",
+      "defaultSize": "24px",
+      "colors": {
+        "primary": "#3b82f6",
+        "secondary": "#64748b"
+      }
+    },
+
+    "specificElements": {
+      "modal": {
+        "overlay": {
+          "backgroundColor": "rgba(0, 0, 0, 0.5)",
+          "backdropFilter": "blur(4px)"
+        },
+        "content": {
+          "backgroundColor": "#ffffff",
+          "borderRadius": "16px",
+          "boxShadow": "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+          "maxWidth": "500px",
+          "width": "90vw"
+        }
+      },
+      "tooltip": {
+        "backgroundColor": "#1f2937",
+        "color": "#ffffff",
+        "borderRadius": "6px",
+        "padding": "8px 12px",
+        "fontSize": "14px",
+        "boxShadow": "0 10px 15px -3px rgba(0, 0, 0, 0.1)"
+      },
+      "dropdown": {
+        "backgroundColor": "#ffffff",
+        "border": "1px solid #e5e7eb",
+        "borderRadius": "8px",
+        "boxShadow": "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+        "padding": "8px 0"
+      }
+    }
+  }
+}
+```
+
+## Как использовать эту дизайн-систему
+
+1. **Импорт в CSS/SCSS**: Используйте значения для создания CSS переменных
+2. **Компоненты**: Применяйте стили к React/Vue/Angular компонентам
+3. **Tailwind CSS**: Настройте конфигурацию на основе этих значений
+4. **Figma**: Создайте стили и компоненты в дизайн-системе
+5. **Документация**: Используйте как справочник для команды разработки
+
+Эта дизайн-система обеспечивает консистентность и масштабируемость вашего UI.

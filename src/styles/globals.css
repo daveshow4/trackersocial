@@ -1,0 +1,297 @@
+@import "tailwindcss";
+@import "./dialog.css";
+
+@layer base {
+  :root {
+    --background: 255 255 255;
+    --foreground: 15 23 42;
+    --card: 255 255 255;
+    --card-foreground: 15 23 42;
+    --popover: 255 255 255;
+    --popover-foreground: 15 23 42;
+    --primary: 15 23 42;
+    --primary-foreground: 248 250 252;
+    --secondary: 241 245 249;
+    --secondary-foreground: 15 23 42;
+    --muted: 241 245 249;
+    --muted-foreground: 100 116 139;
+    --accent: 241 245 249;
+    --accent-foreground: 15 23 42;
+    --destructive: 239 68 68;
+    --destructive-foreground: 248 250 252;
+    --border: 226 232 240;
+    --input: 226 232 240;
+    --ring: 15 23 42;
+    --radius: 0.5rem;
+    --dialog-overlay: 0 0 0;
+    --dialog-overlay-opacity: 0.8;
+    --dialog-backdrop-blur: 12px;
+    --dialog-shadow: 0 32px 64px -12px rgba(0, 0, 0, 0.3);
+    --white: 255 255 255;
+    --black: 0 0 0;
+    --transparent: 0 0 0 0;
+    /* Переменные для северного сияния */
+    --blue-300: 147 197 253;
+    --blue-400: 96 165 250;
+    --blue-500: 59 130 246;
+    --indigo-300: 165 180 252;
+    --violet-200: 221 214 254;
+  }
+
+  .dark {
+    --background: 15 23 42;
+    --foreground: 248 250 252;
+    --card: 15 23 42;
+    --card-foreground: 248 250 252;
+    --popover: 15 23 42;
+    --popover-foreground: 248 250 252;
+    --primary: 248 250 252;
+    --primary-foreground: 15 23 42;
+    --secondary: 30 41 59;
+    --secondary-foreground: 248 250 252;
+    --muted: 30 41 59;
+    --muted-foreground: 148 163 184;
+    --accent: 30 41 59;
+    --accent-foreground: 248 250 252;
+    --destructive: 127 29 29;
+    --destructive-foreground: 248 250 252;
+    --border: 30 41 59;
+    --input: 30 41 59;
+    --ring: 148 163 184;
+    --dialog-overlay: 0 0 0;
+    --dialog-overlay-opacity: 0.95;
+    --dialog-backdrop-blur: 16px;
+    --dialog-shadow: 0 32px 64px -12px rgba(0, 0, 0, 0.5);
+    --white: 255 255 255;
+    --black: 0 0 0;
+    --transparent: 0 0 0 0;
+    /* Переменные для северного сияния в темной теме */
+    --blue-300: 147 197 253;
+    --blue-400: 96 165 250;
+    --blue-500: 59 130 246;
+    --indigo-300: 165 180 252;
+    --violet-200: 221 214 254;
+  }
+}
+
+@layer base {
+  * {
+    border-color: rgb(var(--border));
+  }
+  body {
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+  
+  html {
+    background-color: rgb(var(--background));
+  }
+  
+  #root {
+    background-color: rgb(var(--background));
+    min-height: 100vh;
+  }
+}
+
+/* Дополнительные базовые стили для компонентов */
+@layer components {
+  .btn-primary {
+    background-color: rgb(var(--primary));
+    color: rgb(var(--primary-foreground));
+  }
+  
+  .btn-secondary {
+    background-color: rgb(var(--secondary));
+    color: rgb(var(--secondary-foreground));
+  }
+  
+  .input-field {
+    background-color: rgb(var(--background));
+    border-color: rgb(var(--border));
+    color: rgb(var(--foreground));
+  }
+}
+
+/* Исправление прозрачности для модальных окон */
+@layer utilities {
+  .modal-overlay {
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+  }
+  
+  .modal-content {
+    background-color: rgb(var(--card));
+    border: 1px solid rgb(var(--border));
+  }
+  
+  /* Специфичные стили для Radix UI Dialog */
+  [data-radix-dialog-overlay] {
+    background-color: rgba(0, 0, 0, 0.8) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+  }
+  
+  [data-radix-dialog-content] {
+    background-color: rgb(var(--card)) !important;
+    border: 1px solid rgb(var(--border)) !important;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  }
+  
+  /* Дополнительные стили для улучшения видимости */
+  .dialog-overlay-fixed {
+    background-color: rgba(0, 0, 0, 0.8) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+  }
+  
+  .dialog-content-fixed {
+    background-color: rgb(var(--card)) !important;
+    border: 1px solid rgb(var(--border)) !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  }
+  
+  /* Стили для темной темы */
+  .dark [data-radix-dialog-overlay] {
+    background-color: rgba(0, 0, 0, 0.9) !important;
+  }
+  
+  .dark [data-radix-dialog-content] {
+    background-color: rgb(var(--card)) !important;
+    border-color: rgb(var(--border)) !important;
+  }
+  
+  /* Дополнительные утилитарные классы для модальных окон */
+  .dialog-overlay-custom {
+    background-color: rgba(0, 0, 0, 0.8) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+  
+  .dialog-content-custom {
+    background-color: rgb(var(--card)) !important;
+    border: 1px solid rgb(var(--border)) !important;
+    box-shadow: 
+      0 25px 50px -12px rgba(0, 0, 0, 0.25),
+      0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+  }
+  
+  /* Стили для улучшения читаемости текста в модальных окнах */
+  .dialog-text-enhanced {
+    color: rgb(var(--card-foreground)) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  /* Стили для кнопок в модальных окнах */
+  .dialog-button-enhanced {
+    background-color: rgb(var(--primary)) !important;
+    color: rgb(var(--primary-foreground)) !important;
+    border: 1px solid transparent !important;
+    transition: all 0.2s ease-in-out !important;
+  }
+  
+  .dialog-button-enhanced:hover {
+    background-color: rgb(var(--primary)) !important;
+    opacity: 0.9 !important;
+    transform: translateY(-1px) !important;
+  }
+  
+  /* Стили для полей ввода в модальных окнах */
+  .dialog-input-enhanced {
+    background-color: rgb(var(--background)) !important;
+    border: 1px solid rgb(var(--border)) !important;
+    color: rgb(var(--foreground)) !important;
+    transition: border-color 0.2s ease-in-out !important;
+  }
+  
+  .dialog-input-enhanced:focus {
+    border-color: rgb(var(--ring)) !important;
+    box-shadow: 0 0 0 2px rgba(var(--ring), 0.2) !important;
+  }
+  
+  /* Дополнительные утилитарные классы */
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+  
+  .glass-effect-dark {
+    background: rgba(0, 0, 0, 0.1) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.15) !important;
+  }
+  
+  .shadow-soft {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  }
+  
+  .shadow-soft-lg {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  }
+  
+  /* Анимации для северного сияния */
+  @keyframes aurora {
+    0% {
+      background-position: 50% 50%, 50% 50%;
+    }
+    100% {
+      background-position: 350% 50%, 350% 50%;
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+  
+  @keyframes glow {
+    0%, 100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+  
+  .animate-aurora {
+    animation: aurora 60s linear infinite;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-glow {
+    animation: glow 4s ease-in-out infinite;
+  }
+  
+  .delay-1000 {
+    animation-delay: 1s;
+  }
+  
+  .delay-2000 {
+    animation-delay: 2s;
+  }
+  
+  .delay-3000 {
+    animation-delay: 3s;
+  }
+} 

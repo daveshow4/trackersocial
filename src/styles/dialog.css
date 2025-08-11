@@ -1,0 +1,96 @@
+/* Дополнительные стили для модальных окон */
+.dialog-overlay-enhanced {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--dialog-overlay), var(--dialog-overlay-opacity)) 0%,
+    rgba(var(--dialog-overlay), calc(var(--dialog-overlay-opacity) - 0.1)) 50%,
+    rgba(var(--dialog-overlay), var(--dialog-overlay-opacity)) 100%
+  ) !important;
+  backdrop-filter: blur(var(--dialog-backdrop-blur)) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(var(--dialog-backdrop-blur)) saturate(180%) !important;
+}
+
+.dialog-content-enhanced {
+  background: linear-gradient(
+    135deg,
+    rgb(var(--card)) 0%,
+    rgba(var(--card), 0.95) 100%
+  ) !important;
+  border: 1px solid rgba(var(--border), 0.8) !important;
+  box-shadow: 
+    var(--dialog-shadow),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Анимации для модальных окон */
+@keyframes dialogFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes dialogFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+}
+
+.dialog-animate-in {
+  animation: dialogFadeIn 0.3s ease-out forwards;
+}
+
+.dialog-animate-out {
+  animation: dialogFadeOut 0.2s ease-in forwards;
+}
+
+/* Стили для улучшения доступности */
+.dialog-focus-visible {
+  outline: 2px solid rgb(var(--ring)) !important;
+  outline-offset: 2px !important;
+}
+
+/* Стили для мобильных устройств */
+@media (max-width: 640px) {
+  .dialog-content-enhanced {
+    margin: 1rem !important;
+    max-width: calc(100vw - 2rem) !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  .dialog-overlay-enhanced {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+}
+
+/* Стили для темной темы */
+@media (prefers-color-scheme: dark) {
+  .dialog-content-enhanced {
+    background: linear-gradient(
+      135deg,
+      rgb(var(--card)) 0%,
+      rgba(var(--card), 0.98) 100%
+    ) !important;
+    border-color: rgba(var(--border), 0.6) !important;
+  }
+  
+  .dialog-overlay-enhanced {
+    background: linear-gradient(
+      135deg,
+      rgba(var(--dialog-overlay), var(--dialog-overlay-opacity)) 0%,
+      rgba(var(--dialog-overlay), calc(var(--dialog-overlay-opacity) - 0.1)) 50%,
+      rgba(var(--dialog-overlay), var(--dialog-overlay-opacity)) 100%
+    ) !important;
+  }
+} 
